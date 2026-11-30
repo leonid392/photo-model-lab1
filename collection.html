@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Избранные специалисты — ФотоБиржа</title>
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="/src/scss/style.scss">
     <link rel="icon" href="data:,">
-    <script src="js/main.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <header class="page__header header" id="top">
@@ -45,7 +45,7 @@
     <main class="page__main">
         <section class="page__section section">
             <h2 class="section__title">Шорт-лист специалистов</h2>
-            <p id="shortlist-status" class="section__text" role="status"></p>
+            <div id="shortlist-status" class="section__text" role="status"></div>
             <p id="shortlist-empty" class="section__text">
                 Подборка пока пуста. Добавьте специалистов из каталога.
             </p>

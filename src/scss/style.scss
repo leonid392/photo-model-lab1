@@ -685,3 +685,92 @@
         }
     }
 }
+
+// Состояния интерфейса при работе с сервером (ЛР6).
+.loader {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: v.$space-s;
+    margin: 0;
+    color: v.$color-muted;
+
+    &::before {
+        content: "";
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        border: 3px solid v.$color-border;
+        border-top-color: v.$color-primary;
+        border-radius: 50%;
+        animation: loader-spin 0.8s linear infinite;
+    }
+}
+
+// Скелетон карточки, пока каталог загружается.
+.skeleton {
+    min-height: 420px;
+    max-width: 420px;
+    background-color: v.$color-soft;
+    background-image: linear-gradient(90deg, v.$color-soft 0%, v.$color-surface 50%, v.$color-soft 100%);
+    background-size: 200% 100%;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius;
+    animation: skeleton-shine 1.2s ease-in-out infinite;
+}
+
+// Информационные сообщения: ошибка и успешная отправка.
+.notice {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: v.$space-m;
+    margin: 0;
+    padding: v.$space-m;
+    border-radius: 8px;
+
+    &:empty {
+        display: none;
+    }
+
+    &_error {
+        color: #8a1c1c;
+        background-color: #fdecec;
+        border: 1px solid #f3b4b4;
+    }
+
+    &_success {
+        color: #1d5c2e;
+        background-color: #e8f6ec;
+        border: 1px solid #a9dbb6;
+    }
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@keyframes loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes skeleton-shine {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader::before,
+    .skeleton {
+        animation: none;
+    }
+}

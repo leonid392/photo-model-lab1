@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог специалистов — ФотоБиржа</title>
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="/src/scss/style.scss">
     <link rel="icon" href="data:,">
-    <script src="js/main.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <header class="page__header header" id="top">
@@ -94,7 +94,7 @@
         <section class="page__section section">
             <h2 class="section__title">Фотографы и ретушёры</h2>
 
-            <p id="shortlist-status" class="section__text" role="status"></p>
+            <div id="shortlist-status" class="section__text" role="status"></div>
             <div class="cards" id="catalog-container"></div>
         </section>
 
@@ -118,11 +118,11 @@
                 <div class="form__field form__field_buttons">
                     <button class="button" type="submit">Опубликовать отзыв</button>
                 </div>
-                <p id="review-status" class="section__text" role="status"></p>
+                <div id="review-status" class="section__text" role="status"></div>
             </form>
 
             <h3 class="section__title" id="review-list-title">Отзывы о выбранном фотографе</h3>
-            <p id="reviews-empty" class="section__text">Здесь появятся отзывы из этого браузера.</p>
+            <p id="reviews-empty" class="section__text">Отзывов пока нет.</p>
             <ul class="section__list reviews__list" id="review-list"></ul>
         </section>
     </main>

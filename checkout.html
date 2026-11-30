@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Заявка на съёмку — ФотоБиржа</title>
-    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="/src/scss/style.scss">
     <link rel="icon" href="data:,">
-    <script src="js/main.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <header class="page__header header" id="top">
@@ -46,7 +46,20 @@
         <section class="page__section section">
             <h2 class="section__title">Заявка на съёмку</h2>
 
-            <form class="form" action="#" method="post">
+            <form class="form" id="request-form" action="#" method="post">
+                <p class="form__field">
+                    <label class="form__label" for="request-specialist">
+                        Специалист:
+                    </label>
+
+                    <select class="form__input"
+                            id="request-specialist"
+                            name="specialistId"
+                            required>
+                        <option value="">Загрузка специалистов…</option>
+                    </select>
+                </p>
+
                 <p class="form__field">
                     <label class="form__label" for="shooting-type">
                         Тип съёмки:
@@ -218,6 +231,8 @@
                               required></textarea>
                 </p>
 
+                <p class="section__text" id="request-summary" aria-live="polite"></p>
+
                 <p class="form__field form__field_buttons">
                     <button class="form__button button" type="submit">
                         Отправить заявку
@@ -228,6 +243,8 @@
                         Очистить
                     </button>
                 </p>
+
+                <div class="section__text" id="request-status" role="status"></div>
             </form>
         </section>
     </main>
