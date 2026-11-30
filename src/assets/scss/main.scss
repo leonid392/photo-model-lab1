@@ -1,0 +1,12 @@
+// Глобальные стили: сброс и базовая типографика.
+// Стили компонентов лежат в блоках <style scoped> файлов .vue.
+@use "variables" as v;
+@use "reset";
+
+body {
+    font-family: v.$font-main;
+    font-size: v.$font-size;
+    line-height: v.$line-height;
+    color: v.$color-text;
+    background-color: v.$color-bg;
+}

@@ -1,20 +1,7 @@
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
 
-const root = dirname(fileURLToPath(import.meta.url));
-
-// Многостраничный режим: каждая HTML-страница — отдельная точка входа сборки.
+// Плагин @vitejs/plugin-vue компилирует однофайловые компоненты .vue.
 export default defineConfig({
-    build: {
-        rollupOptions: {
-            input: {
-                main: resolve(root, "index.html"),
-                catalog: resolve(root, "catalog.html"),
-                collection: resolve(root, "collection.html"),
-                detail: resolve(root, "detail.html"),
-                checkout: resolve(root, "checkout.html")
-            }
-        }
-    }
+    plugins: [vue()]
 });

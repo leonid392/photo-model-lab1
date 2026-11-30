@@ -1,0 +1,21 @@
+@use "variables" as v;
+
+// Оформление клавиатурного фокуса.
+@mixin focus-ring {
+    outline: 3px solid v.$color-primary;
+    outline-offset: 3px;
+}
+
+// Белая панель с рамкой: шапка навигации, разделы, карточки.
+@mixin surface {
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius;
+}
+
+// Медиазапрос от ширины планшета (Mobile First).
+@mixin tablet {
+    @media (min-width: v.$bp-tablet) {
+        @content;
+    }
+}
