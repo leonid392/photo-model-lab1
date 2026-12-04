@@ -1,0 +1,250 @@
+[
+    {
+        "id": 1,
+        "name": "Алексей Смирнов",
+        "role": "Фотограф",
+        "specialization": "Портретная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 3000,
+        "reviewsCount": 64,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/alexey.webp",
+                "alt": "Фотограф Алексей Смирнов"
+            },
+            {
+                "src": "/images/portfolio-family.jpg",
+                "alt": "Семейная фотосессия в парке"
+            },
+            {
+                "src": "/images/portfolio-portrait.jpg",
+                "alt": "Портрет девушки на природе"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "Мария Волкова",
+        "role": "Фотограф",
+        "specialization": "Свадебная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 4000,
+        "reviewsCount": 87,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/maria.webp",
+                "alt": "Фотограф Мария Волкова"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "Дмитрий Орлов",
+        "role": "Фотограф",
+        "specialization": "Предметная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 2500,
+        "reviewsCount": 39,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/dmitry.webp",
+                "alt": "Фотограф Дмитрий Орлов"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Анна Соколова",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Уфа",
+        "hourlyRate": 2000,
+        "reviewsCount": 51,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/anna.jpg",
+                "alt": "Анна Соколова в фотостудии"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Кирилл Егоров",
+        "role": "Фотограф",
+        "specialization": "Портретная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 3600,
+        "reviewsCount": 73,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/kirill.webp",
+                "alt": "Фотограф Кирилл Егоров"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Дарья Крылова",
+        "role": "Фотограф",
+        "specialization": "Семейная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 3800,
+        "reviewsCount": 67,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/daria.webp",
+                "alt": "Фотограф Дарья Крылова"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "name": "Павел Сафин",
+        "role": "Фотограф",
+        "specialization": "Репортажная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 2800,
+        "reviewsCount": 29,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/pavel.webp",
+                "alt": "Фотограф Павел Сафин"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "name": "Эльмира Валеева",
+        "role": "Фотограф",
+        "specialization": "Свадебная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 4200,
+        "reviewsCount": 104,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/elmira.webp",
+                "alt": "Фотограф Эльмира Валеева"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "name": "Рустем Ахметов",
+        "role": "Фотограф",
+        "specialization": "Свадебная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 4600,
+        "reviewsCount": 96,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/rustem.webp",
+                "alt": "Фотограф Рустем Ахметов"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "name": "Елена Миронова",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Казань",
+        "hourlyRate": 2400,
+        "reviewsCount": 142,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/retouchers/elena.webp",
+                "alt": "Ретушёр Елена Миронова"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "name": "Алина Юсупова",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Уфа",
+        "hourlyRate": 1800,
+        "reviewsCount": 45,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/retouchers/alina.webp",
+                "alt": "Ретушёр Алина Юсупова"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "name": "Тимур Давлетов",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Казань",
+        "hourlyRate": 2200,
+        "reviewsCount": 62,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/retouchers/timur.webp",
+                "alt": "Ретушёр Тимур Давлетов"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "name": "Виктория Белова",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Уфа",
+        "hourlyRate": 2100,
+        "reviewsCount": 78,
+        "isOnline": true,
+        "portfolioImages": [
+            {
+                "src": "/images/retouchers/victoria.webp",
+                "alt": "Ретушёр Виктория Белова"
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "name": "Илья Котов",
+        "role": "Фотограф",
+        "specialization": "Портретная съёмка",
+        "city": "Уфа",
+        "hourlyRate": 3200,
+        "reviewsCount": 36,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/photographers/ilya.webp",
+                "alt": "Фотограф Илья Котов"
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "name": "Гульназ Исхакова",
+        "role": "Ретушёр",
+        "specialization": "Ретушь и обработка",
+        "city": "Уфа",
+        "hourlyRate": 2600,
+        "reviewsCount": 112,
+        "isOnline": false,
+        "portfolioImages": [
+            {
+                "src": "/images/retouchers/gulnaz.webp",
+                "alt": "Ретушёр Гульназ Исхакова"
+            }
+        ]
+    }
+]

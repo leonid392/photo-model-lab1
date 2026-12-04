@@ -19,3 +19,59 @@
         @content;
     }
 }
+
+// Кнопка: обычная (контурная) и основная (залитая).
+@mixin button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: v.$color-primary-dark;
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-primary;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background-color v.$transition,
+        color v.$transition;
+
+    &:hover {
+        background-color: v.$color-soft;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+@mixin button-primary {
+    color: v.$color-surface;
+    background-color: v.$color-primary;
+
+    &:hover {
+        background-color: v.$color-primary-dark;
+    }
+}
+
+// Поле ввода, выпадающий список, многострочное поле.
+@mixin field {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    font: inherit;
+    line-height: 1.4;
+    color: v.$color-text;
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: 8px;
+
+    &:focus-visible {
+        @include focus-ring;
+        outline-offset: 1px;
+    }
+}

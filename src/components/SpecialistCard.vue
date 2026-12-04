@@ -2,14 +2,24 @@
 import { computed } from "vue";
 import BaseBadge from "./BaseBadge.vue";
 import SpecialistAvatar from "./SpecialistAvatar.vue";
+import { formatRub } from "../format.js";
 
-// Карточка специалиста (вариант 16). Данные приходят от родителя только через props.
+// Карточка специалиста (вариант 16). Данные приходят от родителя через props,
+// о нажатии кнопок карточка сообщает родителю событиями.
 const props = defineProps({
+    id: {
+        type: Number,
+        required: true
+    },
     name: {
         type: String,
         required: true
     },
     role: {
+        type: String,
+        required: true
+    },
+    specialization: {
         type: String,
         required: true
     },
@@ -21,6 +31,10 @@ const props = defineProps({
         type: Number,
         required: true
     },
+    reviewsCount: {
+        type: Number,
+        default: 0
+    },
     portfolioImages: {
         type: Array,
         default: () => []
@@ -28,10 +42,16 @@ const props = defineProps({
     isOnline: {
         type: Boolean,
         default: false
+    },
+    isShortlisted: {
+        type: Boolean,
+        default: false
     }
 });
 
-const rateFormat = new Intl.NumberFormat("ru-RU");
+// toggle-shortlist — добавить или убрать специалиста из шорт-листа,
+// request-shoot — выбрать специалиста для заявки на съёмку.
+const emit = defineEmits(["toggle-shortlist", "request-shoot"]);
 
 // Первое изображение портфолио — обложка карточки, остальные — миниатюры.
 const cover = computed(() => props.portfolioImages[0]);
@@ -40,13 +60,13 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
 </script>
 
 <template>
-    <article class="card" :class="{ card_online: isOnline }">
+    <article class="card" :class="{ card_online: isOnline, card_shortlisted: isShortlisted }">
         <div class="card__head">
             <SpecialistAvatar :name="name" :is-online="isOnline" />
 
             <div>
                 <h3 class="card__title">{{ name }}</h3>
-                <p class="card__city">{{ city }}</p>
+                <p class="card__city">{{ city }} · {{ specialization }}</p>
             </div>
         </div>
 
@@ -66,7 +86,7 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
         </div>
 
         <p class="card__rate">
-            Ставка: <strong>{{ rateFormat.format(hourlyRate) }} ₽/ч</strong>
+            Ставка: <strong>{{ formatRub(hourlyRate) }}/ч</strong>
         </p>
 
         <ul v-if="thumbnails.length" class="card__portfolio">
@@ -75,7 +95,23 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
             </li>
         </ul>
 
-        <p class="card__text">Работ в портфолио: {{ portfolioImages.length }}</p>
+        <p class="card__text">Отзывов: {{ reviewsCount }} · работ: {{ portfolioImages.length }}</p>
+
+        <div class="card__actions">
+            <button type="button"
+                    class="card__button"
+                    :class="{ card__button_active: isShortlisted }"
+                    :aria-pressed="isShortlisted"
+                    @click="emit('toggle-shortlist', id)">
+                {{ isShortlisted ? "В шорт-листе ✓" : "В шорт-лист" }}
+            </button>
+
+            <button type="button"
+                    class="card__button card__button_primary"
+                    @click="emit('request-shoot', id)">
+                Оставить заявку
+            </button>
+        </div>
     </article>
 </template>
 
@@ -101,6 +137,11 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
     // Специалист в сети: рамка карточки подсвечивается.
     &_online {
         border-color: v.$color-online;
+    }
+
+    // Специалист в шорт-листе: фон чуть темнее.
+    &_shortlisted {
+        background-color: v.$color-soft;
     }
 
     &__head {
@@ -155,8 +196,34 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
     }
 
     &__text {
-        margin-top: auto;
         font-size: 14px;
+    }
+
+    // Кнопки прижаты к низу, чтобы в сетке они стояли на одной линии.
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: v.$space-s;
+        margin-top: auto;
+    }
+
+    &__button {
+        @include m.button;
+        flex: 1 1 auto;
+
+        &_active {
+            color: v.$color-surface;
+            background-color: v.$color-online;
+            border-color: v.$color-online;
+
+            &:hover {
+                background-color: #257f3f;
+            }
+        }
+
+        &_primary {
+            @include m.button-primary;
+        }
     }
 }
 </style>

@@ -1,5 +1,5 @@
 <script setup>
-// Шапка сайта: логотип и навигационное меню.
+// Шапка сайта: логотип, навигационное меню и слот actions для итогов.
 defineProps({
     title: {
         type: String,
@@ -39,6 +39,10 @@ defineProps({
                 </li>
             </ul>
         </nav>
+
+        <div v-if="$slots.actions" class="header__actions">
+            <slot name="actions"></slot>
+        </div>
     </header>
 </template>
 
@@ -78,8 +82,16 @@ defineProps({
         color: #dce8fb;
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: v.$space-s;
+    }
+
     @include m.tablet {
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         padding: v.$space-xl;
