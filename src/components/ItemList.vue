@@ -13,7 +13,7 @@ defineProps({
     }
 });
 
-const emit = defineEmits(["toggle-shortlist", "request-shoot", "reset-filters"]);
+const emit = defineEmits(["toggle-shortlist", "reset-filters"]);
 </script>
 
 <template>
@@ -30,8 +30,7 @@ const emit = defineEmits(["toggle-shortlist", "request-shoot", "reset-filters"])
                         :portfolio-images="item.portfolioImages"
                         :is-online="item.isOnline"
                         :is-shortlisted="shortlistIds.includes(item.id)"
-                        @toggle-shortlist="emit('toggle-shortlist', $event)"
-                        @request-shoot="emit('request-shoot', $event)" />
+                        @toggle-shortlist="emit('toggle-shortlist', $event)" />
     </div>
 
     <div v-else class="cards-empty">

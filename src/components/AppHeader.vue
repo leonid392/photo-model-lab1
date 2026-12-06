@@ -1,5 +1,8 @@
 <script setup>
-// Шапка сайта: логотип, навигационное меню и слот actions для итогов.
+import { storeToRefs } from "pinia";
+import { useShortlistStore } from "../stores/collection.js";
+
+// Шапка сайта: логотип, навигация по страницам и счётчики из хранилища.
 defineProps({
     title: {
         type: String,
@@ -8,41 +11,44 @@ defineProps({
     subtitle: {
         type: String,
         default: ""
-    },
-    links: {
-        type: Array,
-        default: () => []
     }
 });
+
+const links = [
+    { to: { name: "home" }, text: "Главная" },
+    { to: { name: "catalog" }, text: "Каталог" },
+    { to: { name: "collection" }, text: "Шорт-лист", showCounter: true },
+    { to: { name: "checkout" }, text: "Заявка" }
+];
+
+// storeToRefs сохраняет реактивность при деструктуризации state и getters.
+const shortlist = useShortlistStore();
+const { count, requestsCount } = storeToRefs(shortlist);
 </script>
 
 <template>
     <header id="top" class="header">
-        <div class="header__brand">
+        <RouterLink class="header__brand" :to="{ name: 'home' }">
             <span class="header__logo" aria-hidden="true">📷</span>
 
-            <div>
-                <p class="header__title">{{ title }}</p>
-                <p v-if="subtitle" class="header__text">{{ subtitle }}</p>
-            </div>
-        </div>
+            <span>
+                <span class="header__title">{{ title }}</span>
+                <span v-if="subtitle" class="header__text">{{ subtitle }}</span>
+            </span>
+        </RouterLink>
 
         <nav class="nav" aria-label="Основная навигация">
             <ul class="nav__list">
-                <li v-for="link in links" :key="link.href" class="nav__item">
-                    <a class="nav__link"
-                       :class="{ nav__link_active: link.isActive }"
-                       :href="link.href"
-                       :aria-current="link.isActive ? 'page' : null">
+                <li v-for="link in links" :key="link.text" class="nav__item">
+                    <RouterLink class="nav__link" active-class="nav__link_active" :to="link.to">
                         {{ link.text }}
-                    </a>
+                        <span v-if="link.showCounter" class="nav__counter">{{ count }}</span>
+                    </RouterLink>
                 </li>
             </ul>
         </nav>
 
-        <div v-if="$slots.actions" class="header__actions">
-            <slot name="actions"></slot>
-        </div>
+        <p class="header__requests">Заявок: {{ requestsCount }}</p>
     </header>
 </template>
 
@@ -63,6 +69,14 @@ defineProps({
         display: flex;
         align-items: center;
         gap: v.$space-m;
+        color: inherit;
+        text-decoration: none;
+        border-radius: 6px;
+
+        &:focus-visible {
+            @include m.focus-ring;
+            outline-color: v.$color-surface;
+        }
     }
 
     &__logo {
@@ -71,22 +85,23 @@ defineProps({
     }
 
     &__title {
-        margin: 0;
+        display: block;
         font-size: 28px;
         font-weight: 700;
         line-height: 1.2;
     }
 
     &__text {
-        margin: 0;
+        display: block;
         color: #dce8fb;
     }
 
-    &__actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: v.$space-s;
+    &__requests {
+        margin: 0;
+        padding: 6px 12px;
+        font-weight: 700;
+        border: 1px solid #ffffff55;
+        border-radius: 8px;
     }
 
     @include m.tablet {
@@ -118,7 +133,9 @@ defineProps({
     }
 
     &__link {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         padding: 8px 12px;
         color: v.$color-surface;
         text-decoration: none;
@@ -143,5 +160,18 @@ defineProps({
             }
         }
     }
+}
+
+// Счётчик шорт-листа в пункте меню.
+.nav__counter {
+    min-width: 22px;
+    padding: 1px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    color: v.$color-surface;
+    background-color: v.$color-online;
+    border-radius: 999px;
 }
 </style>

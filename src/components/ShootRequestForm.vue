@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, computed } from "vue";
+import { reactive, computed, watch } from "vue";
 import { formatRub } from "../format.js";
 
 // Форма заявки выбранному специалисту. Смета = ставка × количество часов.
@@ -45,6 +45,13 @@ const touched = reactive({
 
 const isRetoucher = computed(() => props.specialist.role === "Ретушёр");
 const workTypes = computed(() => (isRetoucher.value ? RETOUCH_TYPES : PHOTO_TYPES));
+
+// Если на странице выбрали другого специалиста, вид работы мог стать недопустимым.
+watch(workTypes, (types) => {
+    if (!types.includes(form.workType)) {
+        form.workType = "";
+    }
+});
 
 const errors = computed(() => {
     const result = {};

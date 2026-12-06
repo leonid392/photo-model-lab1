@@ -4,8 +4,8 @@ import BaseBadge from "./BaseBadge.vue";
 import SpecialistAvatar from "./SpecialistAvatar.vue";
 import { formatRub } from "../format.js";
 
-// Карточка специалиста (вариант 16). Данные приходят от родителя через props,
-// о нажатии кнопок карточка сообщает родителю событиями.
+// Карточка специалиста (вариант 16). Данные приходят через props,
+// о нажатии «В шорт-лист» карточка сообщает родителю событием.
 const props = defineProps({
     id: {
         type: Number,
@@ -49,9 +49,10 @@ const props = defineProps({
     }
 });
 
-// toggle-shortlist — добавить или убрать специалиста из шорт-листа,
-// request-shoot — выбрать специалиста для заявки на съёмку.
-const emit = defineEmits(["toggle-shortlist", "request-shoot"]);
+const emit = defineEmits(["toggle-shortlist"]);
+
+// Адрес детальной страницы /specialist/:id.
+const detailRoute = computed(() => ({ name: "specialist", params: { id: props.id } }));
 
 // Первое изображение портфолио — обложка карточки, остальные — миниатюры.
 const cover = computed(() => props.portfolioImages[0]);
@@ -65,7 +66,9 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
             <SpecialistAvatar :name="name" :is-online="isOnline" />
 
             <div>
-                <h3 class="card__title">{{ name }}</h3>
+                <h3 class="card__title">
+                    <RouterLink class="card__link" :to="detailRoute">{{ name }}</RouterLink>
+                </h3>
                 <p class="card__city">{{ city }} · {{ specialization }}</p>
             </div>
         </div>
@@ -106,11 +109,9 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
                 {{ isShortlisted ? "В шорт-листе ✓" : "В шорт-лист" }}
             </button>
 
-            <button type="button"
-                    class="card__button card__button_primary"
-                    @click="emit('request-shoot', id)">
-                Оставить заявку
-            </button>
+            <RouterLink class="card__button card__button_primary" :to="detailRoute">
+                Подробнее
+            </RouterLink>
         </div>
     </article>
 </template>
@@ -154,6 +155,20 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
         margin: 0;
         font-size: 20px;
         line-height: 1.3;
+    }
+
+    &__link {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            color: v.$color-primary;
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            @include m.focus-ring;
+        }
     }
 
     &__city,
@@ -210,6 +225,7 @@ const roleVariant = computed(() => (props.role === "Фотограф" ? "accent"
     &__button {
         @include m.button;
         flex: 1 1 auto;
+        text-decoration: none;
 
         &_active {
             color: v.$color-surface;

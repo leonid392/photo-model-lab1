@@ -64,7 +64,7 @@ defineProps({
         margin: 0 0 v.$space-s;
     }
 
-    :slotted(ul) {
+    :slotted(ul:not([class])) {
         margin: 0;
         padding-left: v.$space-l;
     }
